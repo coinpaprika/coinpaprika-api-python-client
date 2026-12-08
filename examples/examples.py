@@ -30,9 +30,6 @@ free_client.ohlcv("btc-bitcoin")
 # Get today OHLC (can change every each request until actual close of the day at 23:59:59)
 free_client.today("btc-bitcoin")
 
-# Get people by ID (example: vitalik-buterin)
-free_client.people("vitalik-buterin")
-
 # List tags
 free_client.tags()
 

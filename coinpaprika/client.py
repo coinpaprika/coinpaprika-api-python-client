@@ -1,4 +1,5 @@
 import re
+import warnings
 from urllib.parse import quote, unquote, urlsplit
 
 import requests
@@ -153,6 +154,20 @@ class Client(object):
         return self._get("coins/{}/ohlcv/today".format(_seg(coin_id)), data=params)
 
     def people(self, person_id):
+        """Deprecated: the API no longer serves GET /v1/people/{id}.
+
+        Calls fail with 404. This method will be removed in the next major
+        version. Person data is no longer available from this endpoint;
+        search() still returns a people array and coin() still returns a
+        team array.
+        """
+        warnings.warn(
+            "people() is deprecated: the CoinPaprika API no longer serves "
+            "/v1/people/{id}, so calls fail with 404. The method will be "
+            "removed in the next major version.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
         return self._get("people/{}".format(_seg(person_id)))
 
     def tags(self, **params):

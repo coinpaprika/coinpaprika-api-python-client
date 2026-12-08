@@ -13,6 +13,8 @@ in the request landing on the method's own fixed endpoint, never on
 transport.
 """
 
+import warnings
+
 import pytest
 import requests_mock
 
@@ -35,6 +37,12 @@ TRAVERSAL_PAYLOADS = [
     "／",  # U+FF0F FULLWIDTH SOLIDUS
 ]
 
+
+def _people(c, p):
+    with pytest.warns(DeprecationWarning):
+        return c.people(p)
+
+
 # method name -> (callable taking payload, fixed endpoint prefix it must stay under)
 SINGLE_ID_METHODS = {
     "coin": (lambda c, p: c.coin(p), "coins"),
@@ -45,7 +53,7 @@ SINGLE_ID_METHODS = {
     "candle": (lambda c, p: c.candle(p), "coins"),
     "ohlcv": (lambda c, p: c.ohlcv(p), "coins"),
     "today": (lambda c, p: c.today(p), "coins"),
-    "people": (lambda c, p: c.people(p), "people"),
+    "people": (lambda c, p: _people(c, p), "people"),
     "tag": (lambda c, p: c.tag(p), "tags"),
     "ticker": (lambda c, p: c.ticker(p), "tickers"),
     "historical": (lambda c, p: c.historical(p), "tickers"),
@@ -135,7 +143,9 @@ def test_exact_audit_payloads_never_reach_key_info():
         with requests_mock.mock() as m:
             m.get(requests_mock.ANY, json={})
             try:
-                getattr(client, method_name)(*args)
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore", DeprecationWarning)
+                    getattr(client, method_name)(*args)
             except Exception:
                 pass
             for req in m.request_history:

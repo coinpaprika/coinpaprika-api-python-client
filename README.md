@@ -72,7 +72,6 @@ client.historical_by_contract("eth-ethereum", "0xdac1...", start="2024-01-01")  
 client.search(q="bitcoin")               # Search coins, exchanges, people, tags
 client.price_converter(base_currency_id="btc-bitcoin", quote_currency_id="usd-us-dollars", amount=1)
 client.coin_mappings()                    # ID mappings to CoinGecko, CMC, etc. (Pro)
-client.people("vitalik-buterin")         # Person details
 client.tags()                             # List tags
 client.tag("blockchain-service")         # Tag details
 client.twitter("btc-bitcoin")            # Twitter timeline
