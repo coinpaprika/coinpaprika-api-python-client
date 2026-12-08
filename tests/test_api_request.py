@@ -337,9 +337,19 @@ def test_api_people():
     }
     with requests_mock.mock() as m:
         m.get("https://api.coinpaprika.com/v1/people/1", status_code=200, json=expected)
-        result = client.people(person_id=1)
+        with pytest.warns(DeprecationWarning):
+            result = client.people(person_id=1)
 
     assert result == expected
+
+
+def test_api_people_warns_deprecated():
+    with requests_mock.mock() as m:
+        m.get("https://api.coinpaprika.com/v1/people/1", status_code=200, json={})
+        with pytest.warns(DeprecationWarning, match="no longer serves") as record:
+            client.people(person_id=1)
+
+    assert record[0].filename == __file__
 
 
 def test_api_tags():
