@@ -8,7 +8,7 @@ This library provides convenient way to use [Coinpaprika API](https://api.coinpa
 
 [Coinpaprika](https://coinpaprika.com/) delivers full market data to the world of crypto: coin prices, volumes, market caps, ATHs, return rates and more.
 
-For details and limitations please check the [documentation](https://api.coinpaprika.com/)
+For details and limitations please check the [documentation](https://docs.coinpaprika.com)
 
 ## Requirements
 
